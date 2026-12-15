@@ -1,0 +1,164 @@
+{
+  "schema": "atto.ml.userland-routing.v1",
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "packages": [
+    {
+      "id": "tensor",
+      "repo": "atto-lang/atto-tensor",
+      "state": "existing",
+      "requires": [],
+      "owns": [
+        "tensor_storage",
+        "shape_stride",
+        "views",
+        "broadcast",
+        "tensor_math"
+      ]
+    },
+    {
+      "id": "autograd",
+      "repo": "atto-lang/atto-autograd",
+      "state": "existing",
+      "requires": [
+        "tensor"
+      ],
+      "owns": [
+        "derivative_rules",
+        "gradient_tape",
+        "gradient_accumulation"
+      ]
+    },
+    {
+      "id": "ml",
+      "repo": "atto-lang/atto-ml",
+      "state": "existing",
+      "requires": [
+        "tensor",
+        "autograd"
+      ],
+      "owns": [
+        "neural_layers",
+        "optimizer_math",
+        "training",
+        "model_execution",
+        "device_adapter"
+      ]
+    },
+    {
+      "id": "pytorch",
+      "repo": "atto-lang/atto-pytorch",
+      "state": "proposed",
+      "legacy": "ores-llm/ores-pytorch.atto",
+      "requires": [
+        "tensor",
+        "autograd",
+        "ml"
+      ],
+      "owns": [
+        "eager_dispatch",
+        "parameter_registration",
+        "module_api",
+        "state_dict"
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "repo": "atto-lang/atto-tensorflow",
+      "state": "proposed",
+      "legacy": "ores-llm/ores-tensorflow.atto",
+      "requires": [
+        "tensor",
+        "autograd",
+        "ml"
+      ],
+      "owns": [
+        "variable_api",
+        "graph_capture",
+        "gradient_tape_api",
+        "staged_execution"
+      ]
+    },
+    {
+      "id": "jax",
+      "repo": "atto-lang/atto-jax",
+      "state": "proposed",
+      "legacy": "ores-llm/ores-jax.atto",
+      "requires": [
+        "tensor",
+        "autograd",
+        "ml"
+      ],
+      "owns": [
+        "functional_transforms",
+        "batching_api",
+        "specialization_api"
+      ]
+    },
+    {
+      "id": "data_science",
+      "repo": "atto-lang/atto-data-science",
+      "state": "existing",
+      "requires": [
+        "tensor"
+      ],
+      "owns": [
+        "data_analysis",
+        "statistics"
+      ]
+    },
+    {
+      "id": "conformance",
+      "repo": "atto-lang/atto-ml-conformance",
+      "state": "existing",
+      "requires": [
+        "tensor",
+        "autograd",
+        "ml"
+      ],
+      "owns": [
+        "independent_oracles",
+        "formal_models",
+        "backend_receipts"
+      ]
+    }
+  ],
+  "overlap": [
+    {
+      "canonical": "tensor",
+      "legacy": "ores-llm/ores-llm-tensor.atto"
+    },
+    {
+      "canonical": "autograd",
+      "legacy": "ores-llm/ores-autograd.atto"
+    },
+    {
+      "canonical": "ml",
+      "legacy": "ores-llm/ores-llm-nn.atto"
+    },
+    {
+      "canonical": "ml",
+      "legacy": "ores-llm/ores-llm-optim.atto"
+    },
+    {
+      "canonical": "conformance",
+      "legacy": "ores-llm/ores-llm-ml-conformance-tests"
+    }
+  ],
+  "deferred": [
+    "atto-nn",
+    "atto-optim",
+    "atto-ml-ir",
+    "atto-ml-compiler",
+    "atto-ml-device",
+    "atto-ml-kernels-cpu",
+    "atto-ml-kernels-cuda",
+    "atto-ml-kernels-rocm",
+    "atto-ml-distributed",
+    "atto-ml-interop",
+    "atto-vision",
+    "atto-signal",
+    "atto-rl",
+    "atto-numerics"
+  ],
+  "guestExecution": "NOT_EXECUTED"
+}
