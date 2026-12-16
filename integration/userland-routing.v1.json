@@ -46,8 +46,8 @@
     },
     {
       "id": "pytorch",
-      "repo": "atto-lang/atto-pytorch",
-      "state": "proposed",
+      "repo": "atto-ml/atto-pytorch",
+      "state": "existing",
       "legacy": "ores-llm/ores-pytorch.atto",
       "requires": [
         "tensor",
@@ -63,8 +63,8 @@
     },
     {
       "id": "tensorflow",
-      "repo": "atto-lang/atto-tensorflow",
-      "state": "proposed",
+      "repo": "atto-ml/atto-tensorflow",
+      "state": "existing",
       "legacy": "ores-llm/ores-tensorflow.atto",
       "requires": [
         "tensor",
@@ -80,8 +80,8 @@
     },
     {
       "id": "jax",
-      "repo": "atto-lang/atto-jax",
-      "state": "proposed",
+      "repo": "atto-ml/atto-jax",
+      "state": "existing",
       "legacy": "ores-llm/ores-jax.atto",
       "requires": [
         "tensor",
@@ -145,20 +145,25 @@
     }
   ],
   "deferred": [
-    "atto-nn",
-    "atto-optim",
-    "atto-ml-ir",
+    "atto-ml-benchmarks",
     "atto-ml-compiler",
+    "atto-ml-datasets",
     "atto-ml-device",
+    "atto-ml-distributed",
+    "atto-ml-examples",
+    "atto-ml-interop",
+    "atto-ml-ir",
     "atto-ml-kernels-cpu",
     "atto-ml-kernels-cuda",
     "atto-ml-kernels-rocm",
-    "atto-ml-distributed",
-    "atto-ml-interop",
-    "atto-vision",
-    "atto-signal",
+    "atto-ml-models",
+    "atto-ml-rng",
+    "atto-nn",
+    "atto-numerics",
+    "atto-optim",
     "atto-rl",
-    "atto-numerics"
+    "atto-signal",
+    "atto-vision"
   ],
   "guestExecution": "NOT_EXECUTED"
 }
