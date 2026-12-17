@@ -26,6 +26,10 @@ Use checked-in tests, documented tolerances, and exact-commit runtime evidence. 
 
 This describes the repository's intended purpose, not a verified list of implemented features. Refer to checked-in code and CI for current functionality and validated commands.
 
+## Optional userland framework packages
+
+See the [proposed userland ML package plan](docs/USERLAND_ML_PACKAGES_V1.md) and its [machine-readable routing catalog](integration/userland-routing.v1.json). These describe intended ownership and dependencies for PyTorch-, TensorFlow- and JAX-inspired Atto APIs, not implemented or released frameworks.
+
 ## Related
 
 - [AttoLang](https://github.com/atto-lang)
