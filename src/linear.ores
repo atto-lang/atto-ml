@@ -61,7 +61,7 @@ define module Linear as
         return Err("nonfinite mse result");
       fi
     done
-    return Ok(total / Integer.toFloatExact(n));
+    return Ok(total / Integer.to_float_exact(n));
   }
 
   // Reference gradient for one-dimensional affine + mean squared error.
@@ -112,7 +112,7 @@ define module Linear as
       gradient_w = gradient_w + (error * inputs[i]);
       gradient_b = gradient_b + error;
     done
-    val float batch_size = Integer.toFloatExact(n);
+    val float batch_size = Integer.to_float_exact(n);
     // Normalize the gradient before applying the rate. Scaling the rate
     // first can overflow even when the gradient and the update are zero.
     val float next_weight = weight - ((learning_rate * (gradient_w / batch_size)) * 2.0);
