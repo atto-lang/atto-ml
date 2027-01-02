@@ -58,9 +58,9 @@ define module ClampedCubicBSpline as
               return Err("KAN_UNSORTED_KNOTS");
           fi
           if knots[i] == knots[i - 1]; do
-              repeated = repeated + 1;
+              set repeated <- repeated + 1;
           else
-              repeated = 1;
+              set repeated <- 1;
           fi
           // Endpoints intentionally have multiplicity four.
           if i >= 4 && i < n && repeated >= 4; do
@@ -105,12 +105,12 @@ define module ClampedCubicBSpline as
               fi
               val float alpha = (x - knots[i]) / denominator;
               if j == 3; do
-                  d3 = ((1.0 - alpha) * d2) + (alpha * d3);
+                  set d3 <- ((1.0 - alpha) * d2) + (alpha * d3);
               else
                   if j == 2; do
-                      d2 = ((1.0 - alpha) * d1) + (alpha * d2);
+                      set d2 <- ((1.0 - alpha) * d1) + (alpha * d2);
                   else
-                      d1 = ((1.0 - alpha) * d0) + (alpha * d1);
+                      set d1 <- ((1.0 - alpha) * d0) + (alpha * d1);
                   fi
               fi
           done
@@ -174,12 +174,12 @@ define module ClampedCubicBSpline as
               return Err("KAN_DERIVATIVE_OUT_OF_BOUNDS");
           fi
           if j == 0; do
-              q0 = value;
+              set q0 <- value;
           else
               if j == 1; do
-                  q1 = value;
+                  set q1 <- value;
               else
-                  q2 = value;
+                  set q2 <- value;
               fi
           fi
       done
@@ -193,9 +193,9 @@ define module ClampedCubicBSpline as
               fi
               val float alpha = (x - knots[i + 1]) / denominator;
               if j == 2; do
-                  q2 = ((1.0 - alpha) * q1) + (alpha * q2);
+                  set q2 <- ((1.0 - alpha) * q1) + (alpha * q2);
               else
-                  q1 = ((1.0 - alpha) * q0) + (alpha * q1);
+                  set q1 <- ((1.0 - alpha) * q0) + (alpha * q1);
               fi
           done
       done
@@ -255,16 +255,16 @@ define module ClampedCubicBSpline as
       let float b2 = 0.0;
       let float b3 = 0.0;
       if coefficient_index == span - 3; do
-          b0 = 1.0;
+          set b0 <- 1.0;
       fi
       if coefficient_index == span - 2; do
-          b1 = 1.0;
+          set b1 <- 1.0;
       fi
       if coefficient_index == span - 1; do
-          b2 = 1.0;
+          set b2 <- 1.0;
       fi
       if coefficient_index == span; do
-          b3 = 1.0;
+          set b3 <- 1.0;
       fi
       val Result<float, String> basis =
           kan_multispan_span_f64(x, rt borrow knots, span, b0, b1, b2, b3);

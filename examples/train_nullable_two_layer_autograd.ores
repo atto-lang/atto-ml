@@ -121,8 +121,8 @@ pub routine main(): void {
         stdio.println("ORES_TWO_LAYER_FAIL accumulation");
         return;
       fi
-      dw1 = new_dw1; db1 = new_db1;
-      dw2 = new_dw2; db2 = new_db2; loss = new_loss;
+      set dw1 <- new_dw1; set db1 <- new_db1;
+      set dw2 <- new_dw2; set db2 <- new_db2; set loss <- new_loss;
       // Preserve dLoss/dX from the same last-epoch tape generation for a
       // separate tensor row-gather reverse-mode VJP.
       if epoch == 999; do
@@ -146,7 +146,7 @@ pub routine main(): void {
     fi
     first_weight[0] = cw1; first_bias[0] = cb1;
     second_weight[0] = cw2; second_bias[0] = cb2;
-    final_loss = candidate_loss;
+    set final_loss <- candidate_loss;
   done
   // Use the tensor/autograd row-gather adapter to reverse-map dLoss/dX
   // from [4,1] compacted examples to [5,1] original rows. Excluded row 1

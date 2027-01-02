@@ -114,11 +114,11 @@ define actor TwoLayerTrainingActor as
                 || (nloss-nloss) != 0.0; do
                 return Err(TwoLayerTrainingError.NONFINITE_GRADIENT());
             fi
-            dw1 = ndw1;
-            db1 = ndb1;
-            dw2 = ndw2;
-            db2 = ndb2;
-            loss = nloss;
+            set dw1 <- ndw1;
+            set db1 <- ndb1;
+            set dw2 <- ndw2;
+            set db2 <- ndb2;
+            set loss <- nloss;
         done
 
         val float rate = 0.02 / 4.0;
@@ -202,7 +202,7 @@ define actor TwoLayerTrainingActor as
                     self.end();
                     return;
                 fi
-                last_loss = result.unwrap();
+                set last_loss <- result.unwrap();
             done
             if last_loss >= 0.000001 || self.committed_version() != 1001; do
                 stdio.println("ORES_ACTOR_TWO_LAYER_FAIL");

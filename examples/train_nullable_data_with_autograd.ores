@@ -85,9 +85,9 @@ pub routine main(): void {
         stdio.println("ORES_DATA_AUTOGRAD_FAIL accumulation");
         return;
       fi
-      grad_weight = next_grad_weight;
-      grad_bias = next_grad_bias;
-      batch_loss = next_batch_loss;
+      set grad_weight <- next_grad_weight;
+      set grad_bias <- next_grad_bias;
+      set batch_loss <- next_batch_loss;
     done
     val float candidate_loss = batch_loss / batch.count;
     val float candidate_weight =
@@ -103,7 +103,7 @@ pub routine main(): void {
       stdio.println("ORES_DATA_AUTOGRAD_FAIL optimizer");
       return;
     fi
-    last_loss = candidate_loss;
+    set last_loss <- candidate_loss;
     weight[0] = candidate_weight;
     bias[0] = candidate_bias;
   done

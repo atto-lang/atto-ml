@@ -38,11 +38,11 @@ pub routine main(): void {
       Assert.true_throws(BackwardChecked.backward_checked_into(
         rt borrow tape, rt borrow activations, 7, 1.0, rt mut borrow bwd_scratch, rt mut borrow gradients
       ).is_ok());
-      grad_weight = grad_weight + gradients[0];
-      grad_bias = grad_bias + gradients[2];
-      batch_loss = batch_loss + activations[7];
+      set grad_weight <- grad_weight + gradients[0];
+      set grad_bias <- grad_bias + gradients[2];
+      set batch_loss <- batch_loss + activations[7];
     done
-    last_loss = batch_loss / 4.0;
+    set last_loss <- batch_loss / 4.0;
     val List<float> batch_gradients = arr[grad_weight, grad_bias];
     Assert.true_throws(Linear.sgd_step_into(rt mut borrow parameters, rt borrow batch_gradients, rate / 4.0).is_ok());
   done

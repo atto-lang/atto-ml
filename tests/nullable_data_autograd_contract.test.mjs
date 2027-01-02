@@ -77,7 +77,7 @@ test("full 500-step CPU reference converges to known affine parameters",()=>{
 test("source rejects nonfinite accumulated gradients before optimizer update",()=>{
   const w=source.indexOf("val float next_grad_weight");
   const g=source.indexOf("if (next_grad_weight - next_grad_weight)");
-  const publish=source.indexOf("grad_weight = next_grad_weight");
+  const publish=source.indexOf("set grad_weight <- next_grad_weight");
   assert(w>=0 && g>w && publish>g);
   assert.match(source,/ORES_DATA_AUTOGRAD_FAIL accumulation/);
 });

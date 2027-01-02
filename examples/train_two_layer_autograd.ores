@@ -44,14 +44,14 @@ pub routine main(): void {
       Assert.true_throws(BackwardChecked.backward_checked_into(
         rt borrow tape, rt borrow saved, 12, 1.0, rt mut borrow backward_scratch, rt mut borrow gradients
       ).is_ok());
-      loss = loss + saved[12];
+      set loss <- loss + saved[12];
       for int p = 0; p < 4; p++ do
         sums[p] = sums[p] + gradients[p];
       done
     done
-    last_loss = loss / 5.0;
+    set last_loss <- loss / 5.0;
     if epoch == 0; then
-      first_loss = last_loss;
+      set first_loss <- last_loss;
     fi
     Assert.true_throws(Linear.sgd_step_into(rt mut borrow parameters, rt borrow sums, rate / 5.0).is_ok());
   done
