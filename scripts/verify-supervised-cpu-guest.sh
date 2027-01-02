@@ -91,7 +91,7 @@ if [[ ! -f "$source" ]]; then
   exit 78
 fi
 actual_fixture_blob="$(git -C "$root" hash-object -- "$source")"
-if [[ "$actual_fixture_blob" != "0373080c2500df49e476c777c5598463ca126aac" ]]; then
+if [[ "$actual_fixture_blob" != "2118919796b5306930ebcfec8712372b51e7eae0" ]]; then
   echo "NOT_EXECUTED: supervised CPU guest fixture Git blob changed" >&2
   exit 78
 fi

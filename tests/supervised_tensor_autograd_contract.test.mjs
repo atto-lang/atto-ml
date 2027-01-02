@@ -117,7 +117,7 @@ test("tape VJP for weight and bias matches central finite differences",()=>{
 });
 test("no parameter mutation occurs during gradient collection in source",()=>{
   const start=source.indexOf("for int epoch");
-  const finish=source.indexOf("final_loss = batch_loss",start);
+  const finish=source.indexOf("set final_loss <- batch_loss",start);
   const body=source.slice(start,finish);
   assert(body.length>500);
   assert.doesNotMatch(body,/weight\[0\]\s*=|bias\[0\]\s*=/);
@@ -160,7 +160,7 @@ test("actual guest source checks first backward gradients and row provenance",()
 });
 test("real-guest verifier pins the exact current CPU fixture Git blob",()=>{
   const verifier=readFileSync(new URL("../scripts/verify-supervised-cpu-guest.sh",import.meta.url),"utf8");
-  assert.match(verifier,/0373080c2500df49e476c777c5598463ca126aac/);
+  assert.match(verifier,/2118919796b5306930ebcfec8712372b51e7eae0/);
   assert.match(verifier,/supervised CPU guest fixture Git blob changed/);
   assert.match(verifier,/FIXTURE_BLOB=1/);
 });

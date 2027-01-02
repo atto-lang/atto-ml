@@ -104,15 +104,15 @@ pub routine main(): void {
       Assert.true_throws(backward_checked_into(
           tape, saved, 12, 1.0, backward_scratch, gradients
       ).is_ok());
-      loss = loss + saved[12];
+      set loss <- loss + saved[12];
       sample_vjp[i] = gradients[4];
       for int p = 0; p < 4; p++ do
         sums[p] = sums[p] + gradients[p];
       done
     done
-    last_loss = loss / 5.0;
+    set last_loss <- loss / 5.0;
     if epoch == 0; do
-      first_loss = last_loss;
+      set first_loss <- last_loss;
     fi
     // Commit only after every minibatch gradient has been accumulated.
     // These plain List<float> parameters are NOT actor-owned frozen weights.
@@ -142,7 +142,7 @@ pub routine main(): void {
   let float right_vjp_expected = 0.0;
   for int i = 0; i < 5; i++ do
     Assert.equal_throws(matmul_dx[i], sample_vjp[i]);
-    right_vjp_expected = right_vjp_expected +
+    set right_vjp_expected <- right_vjp_expected +
         gathered_x[i] * sample_vjp[i];
   done
   Assert.equal_throws(matmul_dw[0], right_vjp_expected);

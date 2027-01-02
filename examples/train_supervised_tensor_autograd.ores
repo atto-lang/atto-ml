@@ -93,9 +93,9 @@ pub routine main(): void {
         tape, saved, 7, 1.0, bwd_scratch, backwards
       ).is_ok());
 
-      batch_loss = batch_loss + saved[7];
-      grad_weight = grad_weight + backwards[0];
-      grad_bias = grad_bias + backwards[2];
+      set batch_loss <- batch_loss + saved[7];
+      set grad_weight <- grad_weight + backwards[0];
+      set grad_bias <- grad_bias + backwards[2];
       per_sample_dw[i] = backwards[0];
     done
 
@@ -122,7 +122,7 @@ pub routine main(): void {
       Assert.equal_throws(grad_bias, -32.0);
     fi
 
-    final_loss = batch_loss / 4.0;
+    set final_loss <- batch_loss / 4.0;
     val float next_weight = weight[0] - ((learning_rate / 4.0) * grad_weight);
     val float next_bias = bias[0] - ((learning_rate / 4.0) * grad_bias);
     Assert.true_throws((next_weight - next_weight) == 0.0);

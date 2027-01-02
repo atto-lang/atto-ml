@@ -56,7 +56,7 @@ define module Linear as
         return Err("nonfinite mse input");
       fi
       val float difference = predictions[i] - targets[i];
-      total = total + (difference * difference);
+      set total <- total + (difference * difference);
       if !finite_f64(total); do
         return Err("nonfinite mse result");
       fi
@@ -108,9 +108,9 @@ define module Linear as
     let float gradient_b = 0.0;
     for int i = 0; i < n; i++ do
       val float error = ((weight * inputs[i]) + bias) - targets[i];
-      loss = loss + (error * error);
-      gradient_w = gradient_w + (error * inputs[i]);
-      gradient_b = gradient_b + error;
+      set loss <- loss + (error * error);
+      set gradient_w <- gradient_w + (error * inputs[i]);
+      set gradient_b <- gradient_b + error;
     done
     val float batch_size = Integer.to_float_exact(n);
     // Normalize the gradient before applying the rate. Scaling the rate
